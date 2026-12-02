@@ -1,0 +1,298 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import HeroCountdown from '../components/HeroCountdown.astro';
+import Footer from '../components/Footer.astro';
+
+const participants: { name: string; surname: string }[] = [
+  { name: "Mónica", surname: "Abellán" },
+  { name: "Zoe", surname: "Adams" },
+  { name: "Diego", surname: "Aguilar Fachin" },
+  { name: "Rachida", surname: "Akhrif" },
+  { name: "Rosaly", surname: "Ale-Rocha" },
+  { name: "Hitoha", surname: "Amano" },
+  { name: "Viktor", surname: "Baranov" },
+  { name: "Cassandra", surname: "Barker" },
+  { name: "Luana", surname: "Barros" },
+  { name: "Frida", surname: "Bello-Morales" },
+  { name: "Thamiris", surname: "Bibiano" },
+  { name: "Daniel", surname: "Bickel" },
+  { name: "Vladimir", surname: "Blagoderov" },
+  { name: "Yuvarin", surname: "Boontop" },
+  { name: "Art", surname: "Borkent" },
+  { name: "Annette", surname: "Borkent" },
+  { name: "Denis", surname: "Bućan" },
+  { name: "Valentina", surname: "Budiselić" },
+  { name: "Wenqiang", surname: "Cao" },
+  { name: "Daniel", surname: "Carmo" },
+  { name: "Tiago", surname: "Carrapiço" },
+  { name: "Tsz Ying", surname: "Chan" },
+  { name: "Jonghwan", surname: "Choi" },
+  { name: "Pasquale", surname: "Ciliberti" },
+  { name: "Scott", surname: "Clem" },
+  { name: "Ximena", surname: "Contreras Varela" },
+  { name: "Joely", surname: "Corrales" },
+  { name: "Sávio", surname: "Costa" },
+  { name: "Nicola", surname: "Crafa" },
+  { name: "Jeffrey", surname: "Cumming" },
+  { name: "Susan", surname: "Cumming" },
+  { name: "Lin", surname: "Dai" },
+  { name: "Zachary", surname: "Dankowicz" },
+  { name: "Abby", surname: "Davis" },
+  { name: "Anja", surname: "De Braekeleer" },
+  { name: "Daniel", surname: "de Castro Schelesky Prado" },
+  { name: "Benjamin", surname: "de la Fontaine" },
+  { name: "Rodrigo", surname: "de Vilhena Perez Dios" },
+  { name: "Viktor", surname: "Deines" },
+  { name: "Caroline", surname: "De-Souza" },
+  { name: "Noemi", surname: "Di Lorenzo" },
+  { name: "Thandwa", surname: "Dlamini-Byrnes" },
+  { name: "Micha", surname: "d'Oliveira" },
+  { name: "Falko", surname: "Drews" },
+  { name: "Gérard", surname: "Duvallet" },
+  { name: "Martin John", surname: "Ebejer" },
+  { name: "Marguerite", surname: "Ebejer" },
+  { name: "Ayman", surname: "Elsayed" },
+  { name: "Viktorija", surname: "Ergović" },
+  { name: "Neal L", surname: "Evenhuis" },
+  { name: "Carolina", surname: "Ferraz Bellodi" },
+  { name: "Lisa", surname: "Fisler" },
+  { name: "Liam", surname: "Foley" },
+  { name: "Alicia", surname: "Fonseca Muñoz" },
+  { name: "Ibuki", surname: "Fujita" },
+  { name: "Livia Maria", surname: "Fusari" },
+  { name: "Piotr", surname: "Gadawski" },
+  { name: "Stephen", surname: "Gaimari" },
+  { name: "Helen", surname: "Gaimari" },
+  { name: "Eduardo", surname: "Galante" },
+  { name: "Prabhu", surname: "Ganiger" },
+  { name: "Lucas", surname: "Geisler" },
+  { name: "Fritz", surname: "Geller-Grimm" },
+  { name: "Joel", surname: "Gibson" },
+  { name: "Lucas", surname: "Gomes" },
+  { name: "Romana", surname: "Gračan" },
+  { name: "Andrzej", surname: "Grzywacz" },
+  { name: "Jiří", surname: "Hadrava" },
+  { name: "Tereza", surname: "Hadravová" },
+  { name: "Sangjin", surname: "Han" },
+  { name: "Emily", surname: "Hartop" },
+  { name: "Martin", surname: "Hauser" },
+  { name: "Tomoki", surname: "Hirose" },
+  { name: "Marc", surname: "Hoffmann" },
+  { name: "Lea", surname: "Horvat" },
+  { name: "Brigitte", surname: "Howarth" },
+  { name: "Michael", surname: "Irwin" },
+  { name: "Bonnie", surname: "Irwin" },
+  { name: "Marija", surname: "Ivković" },
+  { name: "Ivana", surname: "Jagodić" },
+  { name: "Santiago", surname: "Jaume-Schinkel" },
+  { name: "Nikolas", surname: "Johnston" },
+  { name: "Szymon", surname: "Kaczmarek" },
+  { name: "Julia", surname: "Kasper" },
+  { name: "Hyeongmin", surname: "Kim" },
+  { name: "Jinsoo", surname: "Kim" },
+  { name: "Robert", surname: "Kimsey" },
+  { name: "Lynn", surname: "Kimsey" },
+  { name: "Ashley", surname: "Kirk-Spriggs" },
+  { name: "Constance", surname: "Kirk-Spriggs" },
+  { name: "Dorota", surname: "Kizewska" },
+  { name: "Jostein", surname: "Kjærandsen" },
+  { name: "Ana", surname: "Klobučar" },
+  { name: "Bärbel", surname: "Koch" },
+  { name: "Levente-Peter", surname: "Kolcsar" },
+  { name: "Aurora", surname: "Kraljević" },
+  { name: "Ralf", surname: "Kühn" },
+  { name: "Olavi", surname: "Kurina" },
+  { name: "Gregory", surname: "Kuwahara" },
+  { name: "Gunnar Mikalsen", surname: "Kvifte" },
+  { name: "Nolan", surname: "Lake" },
+  { name: "Jun-Ho", surname: "Lee" },
+  { name: "Meng", surname: "Li" },
+  { name: "Yen-Min", surname: "Lin" },
+  { name: "Ali", surname: "Lira Olguin" },
+  { name: "Zijun", surname: "Liu" },
+  { name: "Stephen", surname: "Luk" },
+  { name: "Benjamin", surname: "Maples" },
+  { name: "Mª Ángeles", surname: "Marcos" },
+  { name: "Angeles", surname: "Marcos García" },
+  { name: "Anabel", surname: "Martínez-Sánchez" },
+  { name: "Kazuhiro", surname: "Masunaga" },
+  { name: "Luanna L.", surname: "Mendes Santos" },
+  { name: "Joaquin", surname: "Mengual Sanchis" },
+  { name: "Vlatka", surname: "Mičetić Stanković" },
+  { name: "Vittorio", surname: "Montone" },
+  { name: "Kevin", surname: "Moran" },
+  { name: "Elizabeth", surname: "Morgulis" },
+  { name: "Teagan", surname: "Mulford" },
+  { name: "William", surname: "Murphy" },
+  { name: "Emilia", surname: "Nartshuk" },
+  { name: "Malia", surname: "Naumchik" },
+  { name: "Aleksandra", surname: "Nędza" },
+  { name: "Igor", surname: "Nekrep" },
+  { name: "Tapani", surname: "Neuvonen" },
+  { name: "Marilyn", surname: "Nicholson" },
+  { name: "Varga", surname: "Nimród" },
+  { name: "York", surname: "Niu" },
+  { name: "Jim", surname: "O'Hara" },
+  { name: "Brett", surname: "O'Keeffe" },
+  { name: "Pjotr", surname: "Oosterbroek" },
+  { name: "Marjolein", surname: "Oosthoek" },
+  { name: "Thomas", surname: "Pape" },
+  { name: "Lucas Roberto", surname: "Pereira Gomes" },
+  { name: "Maja", surname: "Petričić" },
+  { name: "Helena", surname: "Pijálková" },
+  { name: "Marc", surname: "Pollet" },
+  { name: "Lucia", surname: "Pollini Paltrinieri" },
+  { name: "Adrian", surname: "Pont" },
+  { name: "Spencer", surname: "Pote" },
+  { name: "Ivana", surname: "Pozojević" },
+  { name: "Dylan", surname: "Pullock" },
+  { name: "Lucas", surname: "Quevedo" },
+  { name: "Snežana", surname: "Radenković" },
+  { name: "Paula", surname: "Riccardi" },
+  { name: "David", surname: "Ríos López" },
+  { name: "Santos", surname: "Rojo" },
+  { name: "Sophia", surname: "Roy" },
+  { name: "Liam", surname: "Rubidoux" },
+  { name: "Mario", surname: "Rumišek" },
+  { name: "Tadeáš", surname: "Ryšan" },
+  { name: "Marcelo", surname: "Santis" },
+  { name: "Jade", surname: "Savage" },
+  { name: "Gabriela", surname: "Scorpione" },
+  { name: "Mirela", surname: "Sertić Perić" },
+  { name: "Bradley", surname: "Sinclair" },
+  { name: "Sarah", surname: "Siqueira de Oliveira" },
+  { name: "John", surname: "Skartveit" },
+  { name: "Kamil", surname: "Słomczyński" },
+  { name: "Federico", surname: "Somà" },
+  { name: "Agnieszka", surname: "Soszynska" },
+  { name: "Viviane", surname: "Sousa" },
+  { name: "Amrita", surname: "Srivathsan" },
+  { name: "Gunilla", surname: "Ståhls-Mäkelä" },
+  { name: "April", surname: "Sterling" },
+  { name: "Elisabeth", surname: "Stur" },
+  { name: "Masahiro", surname: "Sueyoshi" },
+  { name: "Yoko", surname: "Sueyoshi" },
+  { name: "Vaughn", surname: "Swart" },
+  { name: "Maksymilian", surname: "Syratt" },
+  { name: "Krzysztof", surname: "Szpila" },
+  { name: "Takuji", surname: "Tachi" },
+  { name: "Ako", surname: "Tachi" },
+  { name: "Aruto", surname: "Takane" },
+  { name: "Adam", surname: "Tofilski" },
+  { name: "Petra", surname: "Tomljanović" },
+  { name: "Gioele", surname: "Toselli" },
+  { name: "Antoine", surname: "Touret" },
+  { name: "Victoria", surname: "Twort" },
+  { name: "Maria Virginia", surname: "Urso" },
+  { name: "Milagros", surname: "Valverde" },
+  { name: "André", surname: "van Eck" },
+  { name: "Ida", surname: "Verbraeken" },
+  { name: "Amy", surname: "Virostek" },
+  { name: "Tanja", surname: "Vojvoda Zeljko" },
+  { name: "James", surname: "Wallman" },
+  { name: "Encui", surname: "Wang" },
+  { name: "Winni Pauline", surname: "Weissleder" },
+  { name: "Raphael", surname: "Weniger" },
+  { name: "Daniel", surname: "Whitmore" },
+  { name: "Terry", surname: "Whitworth" },
+  { name: "Faye", surname: "Whitworth" },
+  { name: "Maddie", surname: "Worth" },
+  { name: "David", surname: "Yeates" },
+  { name: "Chuntian", surname: "Zhang" },
+  { name: "Xingyan", surname: "Zhang" },
+];
+
+const sorted = [...participants].sort((a, b) => {
+  const bySurname = a.surname.localeCompare(b.surname, 'en', { sensitivity: 'base' });
+  if (bySurname !== 0) return bySurname;
+  return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
+});
+---
+
+<Layout
+  title="Participants | ICD 2027"
+  description="Registered participants of the 11th International Congress of Dipterology, ICD 2027 in Zagreb."
+>
+  <Header />
+
+  <HeroCountdown />
+
+  <main class="bg-gradient-to-b from-slate-50 via-blue-50/20 to-white pb-20 pt-2 lg:pb-28">
+    <section class="section-container section-padding !pt-10 lg:!pt-14">
+      <div class="mx-auto max-w-5xl">
+        <div class="mb-8 text-center">
+          <h1 class="home-title mb-0 text-[#1e3c72]">Participants</h1>
+        </div>
+
+        <div
+          class="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-lg ring-1 ring-black/[0.03]"
+        >
+          <div class="h-1.5 bg-gradient-to-r from-[#1e3c72] to-[#2a5298]"></div>
+          <div
+            class="flex flex-col gap-4 border-b border-slate-100 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10"
+          >
+            <div>
+              <h2 class="text-xl font-extrabold tracking-tight text-[#1e3c72] sm:text-2xl">
+                Registered participants
+              </h2>
+              <p class="mt-1 text-sm text-slate-500">
+                Listed alphabetically by surname. Only name and surname are shown.
+              </p>
+            </div>
+            {
+              sorted.length > 0 && (
+                <p class="text-sm font-semibold text-[#2a5298]">
+                  {sorted.length} {sorted.length === 1 ? 'person' : 'people'}
+                </p>
+              )
+            }
+          </div>
+
+          <div class="px-6 py-6 sm:px-8 sm:py-8 lg:px-10">
+            {
+              sorted.length > 0 ? (
+                <ul class="grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+                  {sorted.map((person) => (
+                    <li class="border-b border-slate-100 py-3 text-slate-800">
+                      <span class="font-medium text-slate-900">{person.name}</span>{' '}
+                      {person.surname}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="py-8 text-center text-sm leading-relaxed text-slate-500">
+                  The list of registered participants will appear here.
+                </p>
+              )
+            }
+          </div>
+        </div>
+
+        <p class="mt-8 text-center">
+          <a
+            href="/registration"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2a5298] underline decoration-[#2a5298]/30 underline-offset-2 transition hover:decoration-[#2a5298]"
+          >
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 19l-7-7 7-7"></path>
+            </svg>
+            Back to registration
+          </a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

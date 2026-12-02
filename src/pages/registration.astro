@@ -17,10 +17,10 @@ import Footer from '../components/Footer.astro';
     <section class="section-container section-padding !pt-10 lg:!pt-14">
       <div class="mx-auto max-w-5xl">
 
-        <!-- Register CTA -->
-        <div class="mb-12 text-center">
+        <!-- Register CTA + participant list -->
+        <div class="mx-auto mb-12 flex max-w-xl flex-col gap-4">
           <div
-            class="mx-auto max-w-xl overflow-hidden rounded-3xl border border-slate-200/90 bg-white text-center shadow-lg ring-1 ring-black/[0.03]"
+            class="overflow-hidden rounded-3xl border border-slate-200/90 bg-white text-center shadow-lg ring-1 ring-black/[0.03]"
           >
             <div class="h-1.5 bg-gradient-to-r from-emerald-500 via-[#2a5298] to-[#1e3c72]"></div>
             <div class="flex flex-col items-center px-6 py-7 sm:px-8 sm:py-8">
@@ -54,6 +54,55 @@ import Footer from '../components/Footer.astro';
               </p>
             </div>
           </div>
+
+          <a
+            href="/participants"
+            class="group overflow-hidden rounded-3xl border border-slate-200/90 bg-white text-left shadow-lg ring-1 ring-black/[0.03] transition hover:-translate-y-0.5 hover:shadow-xl"
+          >
+            <div class="h-1.5 bg-gradient-to-r from-[#1e3c72] to-[#2a5298]"></div>
+            <div class="flex items-center gap-4 px-5 py-5 sm:gap-5 sm:px-6 sm:py-6">
+              <span
+                class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#2a5298] text-white shadow-sm"
+              >
+                <svg
+                  class="h-7 w-7"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                  ></path>
+                </svg>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-lg font-extrabold tracking-tight text-[#1e3c72] sm:text-xl">
+                  Registered participants
+                </span>
+              </span>
+              <span
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#2a5298] text-white transition group-hover:translate-x-0.5"
+              >
+                <svg
+                  class="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 5l7 7-7 7"></path>
+                </svg>
+              </span>
+            </div>
+          </a>
         </div>
 
         <!-- Registration Fees Table -->
